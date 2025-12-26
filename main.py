@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect
 from datetime import datetime
 
 app = Flask(__name__)
@@ -37,7 +37,7 @@ def create_news_item():
     item = new_news_item(request.form['title'],
                          request.form['body'])
     news_items[item['id']] = item
-    return ''
+    return redirect(url_for('index'))
 
 def new_news_item(title, body):
     new_id = max(news_items.keys()) + 1
